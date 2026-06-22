@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>伍兵清自传：我的一生</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cp-bg);
+      color: var(--cp-text);
+      font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.78;
+    }
+    a { color: var(--cp-link); }
+    .page-shell {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, var(--cp-accent-soft), transparent 34rem),
+        linear-gradient(180deg, var(--cp-bg-elevated), var(--cp-bg));
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.72fr);
+      gap: 2rem;
+      align-items: end;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem 2rem;
+    }
+    .hero-copy {
+      padding: 2rem;
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-panel-strong);
+      box-shadow: var(--cp-shadow);
+    }
+    .eyebrow, .section-kicker {
+      margin: 0 0 0.75rem;
+      color: var(--cp-accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    h1, h2 {
+      margin: 0;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+    h1 { font-size: clamp(2.25rem, 7vw, 5.5rem); }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
+    .subtitle {
+      max-width: 48rem;
+      margin: 1.25rem 0 0;
+      color: var(--cp-text-muted);
+      font-size: 1.1rem;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .meta-strip span {
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      padding: 0.35rem 0.7rem;
+      background: var(--cp-surface-soft);
+      color: var(--cp-text-muted);
+      font-size: 0.92rem;
+    }
+    .cover-photo, .photo-card {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-surface);
+      box-shadow: var(--cp-shadow);
+    }
+    .cover-photo img {
+      width: 100%;
+      height: min(58vh, 38rem);
+      object-fit: cover;
+      display: block;
+    }
+    figcaption {
+      padding: 0.75rem 1rem;
+      color: var(--cp-text-muted);
+      font-size: 0.92rem;
+      border-top: 1px solid var(--cp-border);
+    }
+    .content-wrap {
+      display: grid;
+      grid-template-columns: 16rem minmax(0, 1fr);
+      gap: 2rem;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 4rem;
+    }
+    .toc {
+      position: sticky;
+      top: 1rem;
+      align-self: start;
+      max-height: calc(100vh - 2rem);
+      overflow: auto;
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-panel-strong);
+      padding: 1rem;
+      box-shadow: var(--cp-shadow);
+    }
+    .toc h2 { font-size: 1rem; }
+    .toc nav {
+      display: grid;
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+    }
+    .toc a {
+      display: block;
+      border-radius: 0.625rem;
+      padding: 0.45rem 0.6rem;
+      color: var(--cp-text-muted);
+      text-decoration: none;
+    }
+    .toc a:hover {
+      background: var(--cp-accent-soft);
+      color: var(--cp-accent-hover);
+    }
+    .story { display: grid; gap: 1.25rem; }
+    .story-section, .gallery-section {
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-surface);
+      padding: clamp(1.25rem, 3vw, 2.5rem);
+      box-shadow: var(--cp-shadow);
+    }
+    .story-section p:not(.section-kicker) {
+      margin: 1rem 0 0;
+      color: var(--cp-text);
+      font-size: 1.05rem;
+      text-align: justify;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: var(--cp-surface-soft);
+    }
+    .site-footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      color: var(--cp-text-muted);
+      font-size: 0.95rem;
+    }
+    @media (max-width: 860px) {
+      .hero, .content-wrap { grid-template-columns: 1fr; }
+      .hero { padding-top: 2rem; }
+      .hero-copy { padding: 1.25rem; }
+      .toc { position: static; max-height: none; }
+      .cover-photo img { height: auto; max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">家族记忆 · 自传整理</p>
+        <h1>伍兵清自传：我的一生</h1>
+        <p class="subtitle">伍兵清人生自传</p>
+        <div class="meta-strip" aria-label="文档信息">
+          <span>原稿 19 页</span>
+          <span>14 张影像</span>
+          <span>轻度润色版</span>
+        </div>
+      </div>
+        <figure class="cover-photo">
+          <img src="assets/photo-001.jpg" alt="伍兵清自传照片">
+          <figcaption>从原稿中提取的影像资料</figcaption>
+        </figure>
+    </header>
+    <div class="content-wrap">
+      <aside class="toc" aria-label="目录">
+        <h2>目录</h2>
+        <nav>
+          <a href="#page-1">第 1 页</a>
+          <a href="#page-2">第 2 页</a>
+          <a href="#page-3">第 3 页</a>
+          <a href="#page-4">第 4 页</a>
+          <a href="#page-5">第 5 页</a>
+          <a href="#page-6">第 6 页</a>
+          <a href="#page-7">第 7 页</a>
+          <a href="#page-8">第 8 页</a>
+          <a href="#page-9">第 9 页</a>
+          <a href="#page-10">第 10 页</a>
+          <a href="#page-11">第 11 页</a>
+          <a href="#page-12">第 12 页</a>
+          <a href="#page-13">第 13 页</a>
+          <a href="#page-14">第 14 页</a>
+          <a href="#page-15">第 15 页</a>
+          <a href="#page-16">第 16 页</a>
+          <a href="#page-17">第 17 页</a>
+          <a href="#page-18">第 18 页</a>
+          <a href="#page-19">第 19 页</a>
+          <a href="#photos">原稿照片</a>
+        </nav>
+      </aside>
+      <main class="story">
+      <section class="story-section" id="page-1">
+        <p class="section-kicker">原稿第 1 页</p>
+        <h2>伍兵清人生自传</h2>
+          <p>伍兵清人生自传</p>
+          <p>JULY 5， 2024 伍兵清</p>
+          <p>伍兵清先生的自传记录了他从艰难的童年到成为一名教育者的人生 旅程，他的故事展现了坚韧不拔的精神和对教育事业的热爱</p>
+      </section>
+      <section class="story-section" id="page-2">
+        <p class="section-kicker">原稿第 2 页</p>
+        <h2>从辛酸到幸福的人生</h2>
+          <p>从辛酸到幸福的人生 ------伍兵清人生自传</p>
+          <p>前序： 伍兵清先生的自传记录了他从艰难的童年到成为一名教育 者的人生旅程。 他的故事展现了坚韧不拔的精神和对教育事业的热爱。</p>
+          <p>• 作者的出生和童年： 作者伍兵清于 1944 年出生 在湖南省邵阳县白仓镇，由于日本侵略者撤退时 候的大扫荡，他的家庭经历了逃难和艰难的生活 • 作者的求学经历和文化大革命的影响： 作者从 小就表现出了优异的学习成绩，考上了邵阳县一中 （甲等成绩考 入） ，但是因为父亲的历史问题，他被取消了考大学的资格，只能 回到农村 • 作者的教育事业和家庭生活： 作者在 1977 年参加了民办教师考试， 获得了全乡第一的成绩， 从此开始了他的教育事业。 作者一心想要培 养出自己的三个孩子，让他们走出农村，后来全家在 2002 搬到了广 东中山定居 • 作者对弟 妹的赞扬和对父母的怀念： 作者对他的最小的弟弟 伍小兵 非常欣赏和爱护， 认为他是家里的楷模和骄傲， 他有智慧、 能力和担</p>
+      </section>
+      <section class="story-section" id="page-3">
+        <p class="section-kicker">原稿第 3 页</p>
+        <h2>的生活.......</h2>
+          <p>当。二弟伍乡清由于受到父亲二十一种人（莫须有罪名）的影响，一 生未婚。 大妹伍秋花， 小妹伍雪娇也是多少受到一些影响。作者也不 会忘记他的父母，他们的音容笑貌永远活在他的心中。</p>
+          <p>1944 年 7 月 22 日我出生在湖南省邵阳县白仓镇迎丰村对门铺， 当天， 父亲外出收账， 当时是日本鬼子进村来， 母亲抱着我躲在屋前 大桥下， 由于日本鬼子撤退时的大扫荡， 母亲为了逃命， 抱着才刚出 生的我，睡在坟山上，才躲过一劫。</p>
+          <p>白仓龙头街进口就是我家，在街上渡过 6 年的快乐时光。</p>
+          <p>1949 年， 父母挑着一担家里仅有的财产， 一路颠簸， 带着我和二 弟 （伍香清） 来到湖南省邵阳县黄塘乡夏四村， 也是我母亲 （夏购妹） 的出生地。</p>
+          <p>当时， 住在地主夏*朋山边荒凉的、废弃的房子里， 过着节衣缩食 的生活....... 1950 年， 国家进行了土改， 由于我家上无片瓦， 下无寸土， 我家 被划为贫农， 随着时间的推移， 我家的条件稍好一点， 我们举家搬迁 到夏四村祠堂边居住。</p>
+          <p>时间到了 1954 年， 我尊敬的父亲 （伍昌云） 被无厘头抓去坐牢，</p>
+      </section>
+      <section class="story-section" id="page-4">
+        <p class="section-kicker">原稿第 4 页</p>
+        <h2>第 4 页</h2>
+          <p>进了监狱，在我们一再追问下，才知道真正地原因：其一，我父亲当 时抽鸦片；其二、我父亲迫于掉脑袋的压力，当地土匪强制性、高压 迫使我父亲制作火枪，我父亲不从，土匪要挟我父亲，迫于压力，不 得不从，无奈之下，答应制作火枪。因此，我父亲在江西省鹰潭蹲监 狱三年， 受尽折磨。 仅靠父亲的手艺维持生计的我们， 唯一能让全家 活下去的路被无情的切断， 父亲座牢后的三年， 这三年里， 我母亲带 着我和二弟（伍乡清） ，为了柴米油盐酱醋茶、为了生计、我们母子 三人吃尽了人间苦中苦。 10 岁到 12 岁这三年，我经历了非常人经 历的世事，给我的童年蒙上一层厚厚的阴影。</p>
+          <p>我的父亲 （伍昌云） 出生于1902 年， 一个传奇的手工匠人。1958 年， 国家开始了大搞钢铁运动， 要求各地都要建立农村小钢铁厂， 提 高钢铁的产量。 我父亲在这个时候， 发挥了他的创新精神， 帮助邵阳 县鱼鳞乡 （现在的黄塘乡） 设计了一种手工制作板车轴承及滚珠的方 法。 这种方法不仅节省了材料， 而且提高了板车的运行效率， 受到了 当地人的赞扬。父亲还为峦山铺供销社设计了一种自动称量装置， 可 以准确地称量粮食的重量， 方便了农民的交易， 降低了成本。父亲的 这些创新， 都体现了他的手艺功底如此深厚。 父亲从小就对手工制作 有着浓厚的兴趣， 跟着当地的一位老师傅学习了自制火枪的技术。 有</p>
+      </section>
+      <section class="story-section" id="page-5">
+        <p class="section-kicker">原稿第 5 页</p>
+        <h2>第 5 页</h2>
+          <p>一次， 一伙土匪来到了父亲的家， 要求他为他们制作火枪， 还威胁说 如果不从， 就要杀了父亲的全家。 父亲拒绝了他们的要求， 说他的火 枪是为了保护百姓，不是为了杀人。土匪不听，就把爷爷带走了，还 抢走了他的一些工具和材料。 父亲被关在一个山洞里， 被迫为土匪制 作火枪。父亲虽然不愿意，但为了保住性命，只好勉强应付。他在制 作火枪的过程中， 故意留下了一些瑕疵， 让火枪容易走火和爆炸， 希 望能够借此消灭土匪。</p>
+          <p>1963 年社交运动开展， 对干部搞四清运动， 工作组干部住在祠堂 中， 一有空就来看父亲打铁，也是借机会了解与调查夏 HUANG（当 时是村支书）的事情。父亲性格开朗，喜结交朋友，喜欢喝酒（这也 是我认为的喝酒误事，后面影响了我的人生基本上不喝酒） ，刚开始 也是和夏 HUANG 是好朋在，但是在工作组长时间的交流中，无意 透露了一些夏 HUANG 的事情，也是从些埋下了祸根，夏 HUANG 从此怀恨在心，伺机报复。</p>
+          <p>为了生活、为了生存，母亲独自一人，翻山越岭，到深山老林里 面割松香， 步行挑担到县城里去卖松香， 一点点微薄的收入， 来支撑 这个家， 我们母子三人过着拮据的生活， 家里是一穷二白， 有一顿没 一顿，我在家里排行老大，我当年 10 岁，二弟（伍香清）6 岁，经</p>
+      </section>
+      <section class="story-section" id="page-6">
+        <p class="section-kicker">原稿第 6 页</p>
+        <h2>第 6 页</h2>
+          <p>常吃不饱，我母亲更艰难，因为母亲牵挂的是她的儿子呀。这三年， 我们家举步维艰，寸步难行，我的母亲能干、坚强，为母则刚啊。在 母亲的呵护下，一天又一天，一年又一年。我们慢慢长大。</p>
+          <p>生活周边不怀好意的人，当着我们兄弟二人面，侮辱我们、谩骂 我们、背着“劳改犯”的罪名，我们全家抬不起头，受尽欺压，后来 才知道， 我们家一切的遭遇， 源自一个夏 HUANG 的莫须有的罪名， 是他让我们家永无宁日，是他让我的父亲蹲监狱(父亲 55~57 岁这 3 年)。 那个阶段， 我家所有的亲戚不敢同我们往来， 我的舅舅、 我的姨 妈、我的姑妈、都不敢往来，这样，我的一家孤立无助。</p>
+          <p>尽管我家条件艰苦，但是母亲与父亲支持我上学，在求学阶段， 从小学开始， 每天天不亮就开始赶路，家里有什么就吃什么， 食不果 腹。艰苦的环境，锻炼了我的意志，不管怎样，刻苦努力的我，成绩 优异， 我被大河岭高小录用， 每天走大约5 公里的路程， 天天来回走， 记得当时有一个大我 6 岁的大姐-夏荷花，她心地善良，没有嫌弃我 是“劳改犯”的孩子，我们一起上学，一起放学。这条上学之路，由 于她的帮助，我走的很安全，我很感谢她，至今我们都有联系，彼此 问候，彼此祝福。</p>
+          <p>由于我的刻苦努力，一直我的学习成绩好，当年考初中，我居然</p>
+      </section>
+      <section class="story-section" id="page-7">
+        <p class="section-kicker">原稿第 7 页</p>
+        <h2>第 7 页</h2>
+          <p>落榜。老师告诉我，是由于我父亲蹲监狱的原因。</p>
+          <p>我的心里很难受，叫天天不应，叫地地不灵，孤独无助的我，心 里苦楚无法诉说，非常渴望有人帮我， 希望有奇迹出现，让我的父亲 能洗清污点与冤屈，让我的父亲能早日归来。当时只有 13 岁的我， 小学毕业后咋，在人民公社劳动，一天2.5 工分，还要和大人一起修 水库，开夜工。我自己也是不甘心命运如此安排，一心想走出农村。</p>
+          <p>求知欲望的趋使。小小年纪的我，自作主张，在母亲不知情的情 况下， 我同我同村的发小----夏*寿一起去隔壁六木塘学校插班， 经过 考试，我被录用了。</p>
+          <p>我同夏*顺、夏*花他们一起在六木塘读完小学六年级，我的班主 任、我的校长，对我非常关心与爱护，经常鼓励我，表扬我，在小学 升初中的时候， 我以甲等成绩被邵阳县一中录取， 当时一中招生了10 个特等生，我是其中一个。</p>
+          <p>我心里非常高兴，在一中就读初中部的时候，班主任直接委以学 习委员，我的化学老师-----米*瑞，对我无微不至的关心与呵护，勤 奋学习的我，团结同学，尊敬师长，我是我班上第一个入团人员，在 学校， 参加各种比赛， 积极进取， 一中的班主任、 校长对我刮目相看， 非常看好我， 我的成绩一直在班上名列前茅， 第一永远是我的。 我心</p>
+      </section>
+      <section class="story-section" id="page-8">
+        <p class="section-kicker">原稿第 8 页</p>
+        <h2>走出去......</h2>
+          <p>里只有一个念头， 我要努力通过学习知识， 用知识来改变自己的命运， 走出去...... 学校军训时，我被教官委以连长之职务、我开心，我快乐，得到 周边人的认可。</p>
+          <p>学校黑板报编辑是我负责，那个时候，我最开心，我最舒服，功 夫不负有心人， 付出就会有回报， 自己的不懈努力， 收获了开心与快 乐。</p>
+          <p>我顺利考上一中的高中部， 当时唐*舟、 刘*刚、 刘*奇、 陆*坚等同 学是同我一个班级、我得到了老师的青睐，认可、同学的尊重，一切 都是那么的美好...... 直到有一天，一位叫何*魁的老师调至到邵阳县一中初中部任教， 他的关注， 让我的人生彻底改变， 该来的还是来了， 是他向我们学校 的领导反馈， 我父亲的历史问题。 紧接着， 我被校长叫到教务处问话， 由于我在报考的时候， 前车之鉴， 我隐瞒了我父亲的历史， 档案表上 我没有真实填写，后来的后来，我被扣上“不诚实”的帽子，然后， 我的命运， 由于我父亲被人诬陷的人生， 直接影响了我， 我也被卷进 去了，苦不堪言......... 此后，文化大革命运动开始 ，我前途渺茫，悲观失望，我心里很</p>
+      </section>
+      <section class="story-section" id="page-9">
+        <p class="section-kicker">原稿第 9 页</p>
+        <h2>第 9 页</h2>
+          <p>是清楚，我走不出去了，我走到哪，都摆脱不了我父亲的历史问题， 在绝望中，我放弃了考大学。</p>
+          <p>回到农村，苦难再次降临，由于我父亲的历史问题，在夏四村， 我们家永无宁日， 不得安宁， 其中， 由夏TANG 为首的联合夏 HUANG 父子，一起陷害我父亲及我的家人，当时，我家被他们划为“二十一 种人” （其含义是反佑之人，是整个村唯一的一家） ，我及我的家人， 不管怎样，面朝黄土、背朝天在田间劳作，我根本不可能走出去，压 得我及我的家人，上气不接下气，整天在旁人的鄙视、谩骂、冷嘲热 讽中得过且过， 我二弟的婚姻受到影响， 只要一说二十一种人， 对方 就会望而却步，我大妹、我妻子、我自己、我母亲出工的分数都是低 人一等，我心里愤愤不平啊，无可奈何。</p>
+          <p>我这一辈子不会忘记------我父亲的再次受迫害。</p>
+          <p>回到农村，我大智慧的父亲、手工艺精湛的父亲、有创新能力的 父亲再次命运之神， 用刺刀刺向我的父亲， 为首之人---夏 TANG，把 我的父亲无缘无故地进行批斗， 我父亲被他们用绳子捆绑， 推上主席 台， 我父亲被小人用脚踩、 抽打我父亲的脸， 我在台下看得是泪流满 面，泪在流、心在痛，我要冲上去，我要反抗，但是，没有一个人站 出来，帮我们家澄清事实，我父亲莫名奇妙地被侮辱，被欺压，我的</p>
+      </section>
+      <section class="story-section" id="page-10">
+        <p class="section-kicker">原稿第 10 页</p>
+        <h2>亲的馆材偷偷卖掉了。我愤怒了，但无可奈何！</h2>
+          <p>心，如刀绞，我可怜的父亲，就是一个手工艺之人，为何呀，给我天 理， 给我公平， 那个时候， 我父亲承受不了，便要自杀， 想一走了之， 这时， 正好一个叫何*英女干部（是当时的鱼鳞乡的乡干部） ，考虑到 人命关天，顾全大局的她赶来挽救，我父亲才免得一死。</p>
+          <p>当时，由夏 TANG（书记）/夏 HUANG（队长）为首，批斗我父 亲，打击报复我家。当年我母亲在大队养猪仔， 死了一只猪仔。夏 TANG/夏 HUANG 挖空心思让我家赔偿 400~500 元，那个年代， 肉 价只有 7 毛钱一斤的年代，400~500 元，我们全家要不吃不喝，需 要约四年的收入，才可以达到 400~500 元。我的年迈的老父亲气得 吃老鼠药自杀，我身体弱小的母亲 ，我的兄弟姊妹，全家不知道怎 么办？我提出抗议， “不合理” ，当时夏 TANG 一声令下，要批斗 我，准备捆绑我的时候，村里的夏*棋书记（村书记）站出来说： “不 可以批斗伍兵清” ，感谢棋书记的一身正气，感谢他老人家明事理， 我才免于批斗。</p>
+          <p>但是那个莫须有的罚款元，让我们家压力山大，我们被逼将房子 家变卖了， 还不够呀， 夏TANG 他们就悄悄地把我家唯一值钱的我父 亲的馆材偷偷卖掉了。我愤怒了，但无可奈何！</p>
+          <p>由于受到种种迫害、各种莫须有的贴标、来自各方面的压力，我</p>
+      </section>
+      <section class="story-section" id="page-11">
+        <p class="section-kicker">原稿第 11 页</p>
+        <h2>第 11 页</h2>
+          <p>的老父亲支撑不住了，最后倒下了。 。 。 。 。 。</p>
+          <p>屋漏偏遭连夜雨，我的父亲就这样离开了我们。1975 年 8 月 27 日，我父亲撒手而去，全家人嚎啕大哭，我是老大，我要站起来，我 带着弟弟妹妹，把父亲的葬礼简单的办完了，家里欠了一屁股债务， 那个年代的 400 元，我家需要干农活坚持 4 年不吃不喝，才可以赚 到 400，我尊敬的父亲，我伟大的父亲，就这样就这样带着委屈、伤 痛、 冤屈走了。 没有父亲的岁月， 需要我站起来挑大梁。 后面的日子， 为了生存，我们一家吃坏红薯，用野菜充饥。现在回忆起来，满是辛 酸。</p>
+          <p>没有父亲的日子，我的兄弟姊妹背上依旧贴着莫须有标签------- ---“土匪崽崽” ， 从此， 我同我的妻子 （夏改地） 、 弟妹无出头之日， 低人一等， 抬不起头来......在生产队出工， 我家所有人员， 我的母亲、 我的妻子、我的二弟、我的大妹（伍秋花）包括我，都是被打成最低 分--5 分，那时最高分是 10 分，我们全家是最低分 5 分，意味着我 们一家的收入是最低的， 当时真的是忍气吞声， 负重前行， 苦不堪言， 因为这， 我二弟的婚姻也因此受到严重的影响， 直到现在是一个人孑 然一生。</p>
+          <p>在那个时候，一直读书的我，没有经过劳动的锻炼，回到农村，</p>
+      </section>
+      <section class="story-section" id="page-12">
+        <p class="section-kicker">原稿第 12 页</p>
+        <h2>他是我家的贵人，感激不尽！</h2>
+          <p>什么事情都不会做，要重新开始学习，期间，非常感谢我的伙伴夏* 寿的帮助，他对我很关心，很理解我，处处帮助我，我心存感激，在 我的生命里， 我也不会忘记我父母的干儿子-夏*生， 他是我的好兄弟， 我的好战友， 是我的好伙伴， 只有他， 无私的帮助我， 帮助我的家人， 他是我家的贵人，感激不尽！</p>
+          <p>书成了我最好的朋友， 我本人特别喜欢文科， 也喜欢写作， 曾经 在邵阳县一中就读的时候， 我的文章经常被刊登在学校报刊里， 不管 何时何地，我就是喜欢买书、看书 ，书是我的良师益友，书是我最 好的朋友。</p>
+          <p>随着时间的推移，那个兵荒马乱的年代接近尾声了。</p>
+          <p>时间回到 1977 年，也是我家儿子出生的那一年，我头顶的一片 天开始变蔚蓝了，空气开始变清新了。</p>
+          <p>我参加了民办教师考试，考试结果我获得了全乡第一， 但是夏 TANG（夏四村书记） 提出要换掉我， 要换成他的干儿媳妇，取代我。</p>
+          <p>正义走遍天下， 当时， 夏四村贫协主席----夏*义主席，站起来反驳， “用成绩来说话，考第一名的不用，不可以”就这样，我没有被扼杀 掉。感谢夏*义主席的无私、公平、公正，感激他老人家。</p>
+          <p>就这样，我开始了新的生活， 拥有一份自己的工作----人民教师，</p>
+      </section>
+      <section class="story-section" id="page-13">
+        <p class="section-kicker">原稿第 13 页</p>
+        <h2>这般，谁呀？谁呀？</h2>
+          <p>我的人生开始注入了新的元素， 热血沸腾， 我非常开心，33 岁的我， 觉得自己终于可以挺直腰杆做人了。 我没有辜负自己，没有辜负岁月。</p>
+          <p>迟来的工作，改变了我的人生。</p>
+          <p>很想告诉我的父亲，遗憾的是尊敬地父亲已经在九泉之下了，当 时家境贫寒，生活拮据，父亲离世，我深感自责。</p>
+          <p>当时父亲过世，使用廉价的水泥棺材，在出殡的路上，好心的邻 居发现我父亲的一双脚露在光天化日之下， 在路上， 水泥棺材就已经 裂开了 ，现在想起来，有一种负罪感，儿无能改变什么。</p>
+          <p>是谁害我一家？是谁害我父亲？让我父亲如此狼狈地离开。</p>
+          <p>一旦想起，我的心会隐隐作痛，是谁？又是谁？害我们一家如此 这般，谁呀？谁呀？</p>
+          <p>大家都说， 忘记过去的不快， 开心生活， 不错， 怎能忘记， 那是刻 骨铭心的痛。我又怎么能忘记呢？</p>
+          <p>一直在邵阳县黄塘乡峦山中学任教的我，兢兢业业、努力工作， 对待学生就像对待自己的儿女一样， 我是一个普通教员， 我过着普通 人的日子。 一路走来， 很是艰辛， 一心只想把自己的三个孩子培养出 来，走出农村，尽自己最大绵薄之力，把我的孩子们推送出去，重点 是投资教育， 当时人家都是红砖瓦房， 我家是土胚房， 我心里只有一</p>
+      </section>
+      <section class="story-section" id="page-14">
+        <p class="section-kicker">原稿第 14 页</p>
+        <h2>第 14 页</h2>
+          <p>个信念，让孩子们走出去，外面的世界很精彩。</p>
+          <p>改革开放的春风吹遍了祖国大好河山，万物苏醒，生机勃勃。</p>
+          <p>我们家的孩子们开始慢慢长大了。后来，我们举家在 2002 年乔 迁广东中山， 在这里， 我要特别说说我的最小的弟弟-----伍小兵， 出 生 1967 年，他比我小 23 岁，比我家大女儿大 3 岁，在 1991 年我 的小弟弟南下广东珠海， 在这座美丽的城市， 同我弟媳蒋艳华邂逅相 遇， 爱情的种子撒播在他们的心中， 然后辗转到了中山坦洲， 扎根坦 洲，直到现在，我小弟拥有自己的事业，在这里他们夫妻同甘共苦、 创造自己的幸福，相爱、相知，由爱情转变成亲情，结婚生子、成家 立业，生活得其乐融融。我的小弟弟，也许是苍天有眼，也许是我父 母的积德， 也许是福报， 我的这个小弟弟， 聪明、 能干、 勇敢、 担当， 我很欣赏我这个小弟，也很爱他，他的智慧、他的眼光、他的格局、 他的为人之道、 待人接物都是我们家的楷模， 我们家的骄傲， 我们家 有了他，我们家就是光宗耀祖，我们家起来了，强大了，我心里很欣 慰。我们一家，基本是我小弟弟-伍小兵 、弟媳-蒋艳华他们俩的努 力， 他们的大方、 他们的奉献影响了整个大家庭， 我的弟弟就像我们 家族的太阳， 照到哪里， 哪里亮， 哪里需要， 哪里去 ， 他才是我们家 的核心。</p>
+      </section>
+      <section class="story-section" id="page-15">
+        <p class="section-kicker">原稿第 15 页</p>
+        <h2>第 15 页</h2>
+          <p>我的父亲如果活在现在这个年代，他可就是一个顶级工程师，由 于我的能力有限， 我没有做到最好， 让父亲备受折磨、 我的老父亲啊， 如果父亲还活着，看到弟弟振兴我们这个家族，父亲肯定非常高兴， 我小弟弟遗传了我父亲很对基因，聪明、仗义、担当、正直这些优良 品质。我父亲爱喝酒、以酒会友，朋友普天下。</p>
+          <p>在这里，我想说说我的母亲，我的母亲前半生是吃尽了苦中苦， 为了 5 个儿女，单枪匹马一个人，操持家庭， 坚强的母亲、大爱的 母亲、无私的母亲、善良的母亲，含辛茹苦把我们 5 姊弟养大成人， 艰难又坚强地活着。</p>
+          <p>改革开放以来。我们全家基本好起来了，我的弟弟率先垂范带领 我们家后辈孝敬母亲，母亲开始幸福着、快乐着。直到 2018 年 12 月 28 日离世，我的父亲、母亲都已经离开了。</p>
+          <p>如今我自己也已经 80 高龄了， 但是我父母的音容笑貌， 永远活在 我们心中。</p>
+          <p>我今天要写出来，要让我的儿女们知道，要让我的弟妹知道，这 就是历史， 这就是我们家的过去的一部分， 随着时代的久远， 我忘记 了很多，年龄大了，也不记得了很多。 能记下来的，都是刻骨铭心 的，刻在脑海里的。</p>
+      </section>
+      <section class="story-section" id="page-16">
+        <p class="section-kicker">原稿第 16 页</p>
+        <h2>啊！我看到过、听到过，经历过，感同身受！</h2>
+          <p>可以开心工作，可以快乐生活，但是历史不可以忘记，这是历史 啊！我看到过、听到过，经历过，感同身受！</p>
+          <p>在心底，祝福我们家------兴旺发达，家大业大。人才辈出！</p>
+          <p>结束语： 伍兵清先生的故事是一段充满挑战和胜利的历程， 他的 坚持和努力为他的家庭带来了转变和希望。</p>
+          <p>2024 年 5 月 29 日 附录： 本自传主要涉及人物包括： • 伍兵清：自传的作者，经历了艰难的童年和教育事业的挑战。</p>
+          <p>• 伍兵清的父亲：因历史问题而受到不公平对待，影响了伍兵清 的教育和生活。</p>
+          <p>• 伍兵清的母亲：在困难时期支持家庭，支持伍兵清的教育。</p>
+          <p>• 伍小兵：伍兵清的最小的弟弟，被认为是家里的楷模和骄傲。</p>
+          <p>• 夏*花：伍兵清在学习过程中的支持者。</p>
+          <p>• 何*魁：一位老师，因他的举报导致伍兵清的命运发生了改变。</p>
+      </section>
+      <section class="story-section" id="page-17">
+        <p class="section-kicker">原稿第 17 页</p>
+        <h2>• 伍秋花：伍兵清大妹</h2>
+          <p>• 夏 TANG 和夏 HUANG： 与伍兵清家族有冲突的人物， 给伍兵 清家带来了许多苦难。</p>
+          <p>• 夏*寿： 伍兵清的发小， 曾一起去学校插班， 后来成为伍兵清的 好伙伴和支持者。</p>
+          <p>• 伍香清：伍兵清的二弟，他的婚姻受到父亲历史问题的影响。</p>
+          <p>• 伍秋花：伍兵清大妹 • 伍雪娇：伍兵清小妹 • 夏*顺、夏*花：与伍兵清一起在六木塘读完六年级的同学。</p>
+          <p>• 唐*舟、刘*高：伍兵清在一中的高中部同学，伍兵清的学习成 绩依旧在班上第一。</p>
+          <p>• 夏*生： 伍兵清的好兄弟， 好战友， 是他无私的帮助伍兵清和他 的家人。</p>
+          <p>• 夏改地： 伍兵清的妻子， 与伍兵清共同面对生活的艰难和挑战。</p>
+          <p>这些人物的经历和互动构成了伍兵清先生的人生故事和他家族的 历史。</p>
+      </section>
+      <section class="story-section" id="page-18">
+        <p class="section-kicker">原稿第 18 页</p>
+        <h2>2018 北京长城 2018 北京鸟巢</h2>
+          <p>幸福的晚年， 以照片为证。 过去的始终会过去， 只是希望伍家后辈需 要铭记这段历史。 。 。 。 。 。</p>
+          <p>2018 北京长城 2018 北京鸟巢 2019 中宏酒店 2019 爷孙乐 2019 蛇湾水库</p>
+      </section>
+      <section class="story-section" id="page-19">
+        <p class="section-kicker">原稿第 19 页</p>
+        <h2>2023 生日 2022 中山马鞍岛公园</h2>
+          <p>2023 生日 2022 中山马鞍岛公园 大妹-伍秋花 小妹-伍雪娇 小弟-伍小兵/弟妹-蒋艳华 大弟-伍乡清</p>
+      </section>
+      <section class="gallery-section" id="photos">
+        <p class="section-kicker">影像留存</p>
+        <h2>原稿照片</h2>
+        <div class="photo-grid">
+        <figure class="photo-card">
+          <img src="assets/photo-001.jpg" alt="自传原稿照片 1" loading="lazy">
+          <figcaption>原稿照片 1</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/photo-002.jpg" alt="自传原稿照片 2" loading="lazy">
+          <figcaption>原稿照片 2</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/photo-003.jpg" alt="自传原稿照片 3" loading="lazy">
+          <figcaption>原稿照片 3</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/photo-004.jpg" alt="自传原稿照片 4" loading="lazy">
+          <figcaption>原稿照片 4</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/photo-005.jpg" alt="自传原稿照片 5" loading="lazy">
+          <figcaption>原稿照片 5</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/photo-006.jpg" alt="自传原稿照片 6" loading="lazy">
+          <figcaption>原稿照片 6</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/photo-007.jpg" alt="自传原稿照片 7" loading="lazy">
+          <figcaption>原稿照片 7</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/photo-008.jpg" alt="自传原稿照片 8" loading="lazy">
+          <figcaption>原稿照片 8</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/photo-009.jpg" alt="自传原稿照片 9" loading="lazy">
+          <figcaption>原稿照片 9</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/photo-010.jpg" alt="自传原稿照片 10" loading="lazy">
+          <figcaption>原稿照片 10</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/photo-011.jpg" alt="自传原稿照片 11" loading="lazy">
+          <figcaption>原稿照片 11</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/photo-012.jpg" alt="自传原稿照片 12" loading="lazy">
+          <figcaption>原稿照片 12</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/photo-013.jpg" alt="自传原稿照片 13" loading="lazy">
+          <figcaption>原稿照片 13</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/photo-014.jpg" alt="自传原稿照片 14" loading="lazy">
+          <figcaption>原稿照片 14</figcaption>
+        </figure>
+        </div>
+      </section>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <p>本页面根据原 PDF 自传整理生成，保留原稿叙述顺序，并做轻度排版与标点规范化。</p>
+    </footer>
+  </div>
+</body>
+</html>
